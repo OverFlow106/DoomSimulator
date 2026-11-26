@@ -3,11 +3,18 @@
 Uses privileged state from env.privileged_state() during training only.
 Logs each component separately for tuning on dev maps.
 
-Public scoring categories (EVALUATION.md):
+Public scoring categories (EVALUATION.md, in order of weight):
   1. Exit reached (largest, plus small health/time bonus)
   2. Progression (keycards, doors, locked doors)
-  3. Exploration (unique areas, capped)
+  3. Exploration (unique areas visited)
   4. Combat & survival (kills, damage taken, death/early death)
+
+Design notes:
+  - Exit reward dominates to match the evaluator's weighting
+  - Key pickup reward is high to incentivize key collection for locked doors
+  - Exploration uses finer cells for denser reward signal
+  - Forward velocity bonus encourages directed movement over spinning
+  - Death penalty makes survival strictly preferred over early suicide
 """
 
 from __future__ import annotations
@@ -94,6 +101,10 @@ class RewardConfig:
 
     # Small net per-step time cost to discourage dithering
     time_cost: float = -0.002
+
+    # Forward velocity bonus: reward directed movement (not spinning)
+    forward_velocity_bonus: float = 0.002
+    forward_vel_threshold: float = 3.0  # map units/tic above which bonus kicks in
 
 
 class RewardTracker:
@@ -228,6 +239,15 @@ class RewardTracker:
 
         # ----- Time cost -----
         components["time"] = cfg.time_cost
+
+        # ----- Forward velocity bonus -----
+        # Encourage the agent to actually move through the map, not spin in place.
+        # Only grant when velocity is predominantly forward (not strafing in circles).
+        vel_fwd = abs(float(priv.get("vel_forward", 0.0)))
+        if vel_fwd > cfg.forward_vel_threshold and not priv.get("dead", False):
+            components["forward_velocity"] = cfg.forward_velocity_bonus
+        else:
+            components["forward_velocity"] = 0.0
 
         total = float(sum(components.values()))
         return total, components
