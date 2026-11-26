@@ -78,6 +78,7 @@ One NVIDIA **RTX 3090 (24 GB)** shared between evaluation workers. Each agent ge
 | [docs/RULES.md](docs/RULES.md) | Ground rules: what's allowed, what gets you disqualified |
 | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Submission checklist, Git LFS, 1 GB limit, `requirements.txt` |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | Map tiers, scoring categories, timeouts, replays |
+| [docs/PRD.md](docs/PRD.md) | Shared team plan and individual work packages for Gyatso, Rafey and Aaryan |
 
 ## Rules in one minute
 

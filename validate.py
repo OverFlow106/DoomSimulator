@@ -42,8 +42,10 @@ results: list[tuple[str, str, str]] = []
 
 def report(status: str, check: str, detail: str = "") -> None:
     results.append((status, check, detail))
-    mark = {OK: "\033[32m✓\033[0m", WARN: "\033[33m!\033[0m", FAIL: "\033[31m✗\033[0m"}[status]
-    print(f" {mark} {check}" + (f": {detail}" if detail else ""), flush=True)
+    # ASCII markers keep the validator usable in Windows consoles configured
+    # with legacy code pages such as CP1252.
+    mark = {OK: "PASS", WARN: "WARN", FAIL: "FAIL"}[status]
+    print(f" [{mark}] {check}" + (f": {detail}" if detail else ""), flush=True)
 
 
 def human(n: float) -> str:

@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "num_envs": 16,
+  "total_steps": 500000,
+  "num_steps": 128,
+  "chunk_length": 32,
+  "learning_rate": 0.0003,
+  "episode_ticks": 2100,
+  "policy": {
+    "ray_dim": 64,
+    "entity_dim": 64,
+    "vitals_dim": 32,
+    "gru_hidden": 256,
+    "gru_layers": 1,
+    "use_memory": true,
+    "memory_slots": 24,
+    "memory_dim": 64
+  },
+  "ppo": {
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "num_epochs": 4,
+    "num_minibatches": 4,
+    "clip_eps": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef": 0.002,
+    "max_grad_norm": 0.5
+  },
+  "reward": {
+    "exit_reward": 10.0,
+    "exit_health_bonus": 0.5,
+    "exit_time_bonus": 1.0,
+    "key_pickup": 2.0,
+    "door_open": 0.5,
+    "locked_door_open": 2.0,
+    "exploration_reward": 0.04,
+    "exploration_cap": 2.5,
+    "cell_size": 128.0,
+    "kill_reward": 0.5,
+    "damage_penalty": -0.01,
+    "death_penalty": -5.0,
+    "early_death_penalty": -2.0,
+    "time_cost": -0.002
+  }
+}
