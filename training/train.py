@@ -267,8 +267,11 @@ def main() -> None:
     if args.resume:
         resume_ckpt = torch.load(args.resume, map_location=device, weights_only=False)
         state = resume_ckpt["model_state_dict"] if "model_state_dict" in resume_ckpt else resume_ckpt
-        policy.load_state_dict(state)
-        print(f"Resumed weights from {args.resume}")
+        missing, unexpected = policy.load_state_dict(state, strict=False)
+        if missing:
+            print(f"Resumed weights from {args.resume} (new modules initialized fresh: {len(missing)} keys)")
+        else:
+            print(f"Resumed weights from {args.resume}")
 
     param_count = sum(p.numel() for p in policy.parameters())
     print(f"Policy parameters: {param_count:,} (use_memory={policy.use_memory})")
